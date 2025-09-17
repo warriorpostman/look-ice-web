@@ -52,6 +52,12 @@ export default function RootLayout({ children }) {
                     status="TODO" 
                 />
                 <ProjectTask 
+                    title="Query arrests for age groups (using birth year)" 
+                    description="Add age groups to the arrests query and pie chart"
+                    urgency="LOW"
+                    status="TODO" 
+                />
+                <ProjectTask 
                     title="Remove duplicate arrests" 
                     description="DeportationData site says there's duplicate arrets. See what's needed to remove them"
                     urgency="LOW"
