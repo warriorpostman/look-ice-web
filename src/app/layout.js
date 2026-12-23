@@ -1,6 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
 import Menu from "./components/Menu";
 import ProjectTask from "./components/ProjectTask";
 const isDevelopment = process.env.NEXT_PUBLIC_IS_DEVELOPMENT === 'true';
@@ -24,7 +23,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <h1>lookice</h1> 
+        <div className="site-header">
+          <div>
+            <img src="/logoipsum-401.svg" alt="logo" />
+          </div>
+          <div>
+            <h1>lookice</h1> 
+          </div>
+        </div>
         <main>
           <Menu />
           {children}
@@ -34,27 +40,39 @@ export default function RootLayout({ children }) {
             <>
                 <h3>TASKS</h3>
                 <ProjectTask 
-                    title="Make total record count dynamic" 
-                    description="Total record count is hard-coded right now. Compose the count with paged table data in a table result."
+                    title="Read useEffect docs and overreacted.io blog post" 
+                    description="Understand the useEffect hook and its implications in React applications" 
                     urgency="HIGH"
                     status="TODO" 
                 />
                 <ProjectTask 
-                    title="Stylize paragraph in a nice way" 
-                    description="Stylize paragraph in a nice way"
+                    title="Add removals data" 
+                    description="Removals data is questionable, but we should add it, and add an asterisk with note" 
                     urgency="HIGH"
                     status="TODO" 
                 />
                 <ProjectTask 
-                    title="Charts - Make country chart top 20" 
-                    description="Add the State filter to detainers" 
-                    urgency="HIGH"
+                    title="Query arrests for age groups (using birth year)" 
+                    description="Add age groups to the arrests query and pie chart"
+                    urgency="LOW"
+                    status="TODO" 
+                />
+                <ProjectTask 
+                    title="Remove duplicate arrests" 
+                    description="DeportationData site says there's duplicate arrets. See what's needed to remove them"
+                    urgency="LOW"
+                    status="TODO" 
+                />
+                <ProjectTask 
+                    title="Maybe add labels/percentages directly to pie charts" 
+                    description="Add labels/percentages to pie charts"
+                    urgency="LOW"
                     status="TODO" 
                 />
                 <ProjectTask 
                     title="Charts - Consider better labels" 
-                    description="Title the charts appropriately" 
-                    urgency="MEDIUM"
+                    description="Title the charts appropriately and label axes as needed" 
+                    urgency="LOW"
                     status="TODO" 
                 />
             </>
